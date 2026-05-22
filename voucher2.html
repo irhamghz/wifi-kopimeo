@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Kopi Meo WiFi Voucher</title>
+
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#8B4513">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+</head>
+
+<body>
+
+<h1>
+WiFi Voucher Generator
+</h1>
+
+<button onclick="generate()">
+
+GENERATE
+
+</button>
+
+<div id="result">
+
+Ready
+
+</div>
+
+<script>
+
+async function generate(){
+
+let r = await fetch(
+
+'/generate',
+
+{
+
+method:'POST'
+
+}
+
+);
+
+let d = await r.json();
+
+if(d.error){
+
+document.getElementById(
+'result'
+).innerHTML=
+
+"Error: "+
+d.error;
+
+return;
+
+}
+
+document.getElementById(
+'result'
+).innerHTML=
+
+"Username: "+
+d.user+
+
+"<br><br>Password: "+
+d.pass+
+
+"<br><br>"+
+d.duration;
+
+}
+
+</script>
+
+<script>
+
+if(
+'serviceWorker'
+in navigator
+){
+
+navigator.serviceWorker
+.register(
+'/sw.js'
+);
+
+}
+
+</script>
+
+</body>
+
+</html>
