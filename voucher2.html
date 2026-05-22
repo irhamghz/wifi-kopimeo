@@ -1,101 +1,58 @@
 <!DOCTYPE html>
 <html>
 
-<head>
-
-<title>Kopi Meo WiFi Voucher</title>
-
-<link rel="manifest" href="manifest.json">
-
-<meta name="theme-color" content="#8B4513">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-</head>
-
 <body>
 
-<h1>
-WiFi Voucher Generator
-</h1>
+<h1>WiFi Voucher Generator</h1>
 
 <button onclick="generate()">
-
 GENERATE
-
 </button>
 
 <div id="result">
-
 Ready
-
 </div>
 
 <script>
 
 async function generate(){
 
+try{
+
 let r = await fetch(
-
-'/generate',
-
+'https://wifi-kopimeo-sldm.onrender.com/generate',
 {
-
 method:'POST'
-
 }
-
 );
 
 let d = await r.json();
 
-if(d.error){
-
 document.getElementById(
 'result'
-).innerHTML=
+).innerHTML =
 
-"Error: "+
-d.error;
+"Username: " + d.user +
 
-return;
+"<br><br>Password: " + d.pass +
+
+"<br><br>" + d.duration;
 
 }
 
+catch(e){
+
 document.getElementById(
 'result'
-).innerHTML=
+).innerHTML =
 
-"Username: "+
-d.user+
-
-"<br><br>Password: "+
-d.pass+
-
-"<br><br>"+
-d.duration;
+"Error: " + e.message;
 
 }
-
-</script>
-
-<script>
-
-if(
-'serviceWorker'
-in navigator
-){
-
-navigator.serviceWorker
-.register(
-'/sw.js'
-);
 
 }
 
 </script>
 
 </body>
-
 </html>
